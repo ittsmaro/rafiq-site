@@ -280,6 +280,16 @@ html[dir="rtl"] .brand-mark { transform: scaleX(-1); }
   width: 44px; height: 44px;
   transform: translate(-50%, -50%);
 }
+/* the footer contact link is an inline text link (~24px tall); same trick so
+   the target is 44px tall without moving the underline or the layout. */
+.foot-contact .contact-link { position: relative; }
+.foot-contact .contact-link::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
 .btn-lg { padding: 1rem 1.9rem; font-size: 1.05rem; }
 
 /* ---------- hero ---------- */
