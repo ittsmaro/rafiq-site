@@ -36,7 +36,7 @@ Use `releases/latest/download/` and always attach the release asset under the sa
 file name (`qirtas.apk`). Then the link keeps working for every future version, which
 is what the page promises: "download the new version from the same link".
 
-If instead you pin a version (`.../releases/download/v1.14/qirtas-v1.14.apk`), you have
+If instead you pin a version (`.../releases/download/v1.15/qirtas-v1.15.apk`), you have
 to edit the page on every release.
 
 ## Screenshots
