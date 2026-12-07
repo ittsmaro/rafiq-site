@@ -1,8 +1,9 @@
 /* =========================================================
-   Qirtas landing page — vanilla JS, no dependencies.
+   Rafiq landing page — vanilla JS, no dependencies.
    Two things you may want to edit:
-   1) APK_URL  — the release file the download buttons point to.
-   2) nothing else; all copy lives in index.html.
+   1) APK_URL       — the release file the download buttons point to.
+   2) CONTACT_EMAIL — the address the contact buttons open.
+   Nothing else; all copy lives in index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -11,13 +12,21 @@
      Leave this empty ("") and the buttons keep the href written in
      index.html. Set it once here and every .js-apk button follows.
      Expected shape:
-     https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk
+     https://github.com/ittsmaro/rafiq-site/releases/latest/download/rafiq.apk
   ------------------------------------------------------------------ */
-  var APK_URL = 'https://github.com/ittsmaro/qirtas-site/releases/latest/download/qirtas.apk';
+  var APK_URL = 'https://github.com/ittsmaro/rafiq-site/releases/latest/download/rafiq.apk';
+
+  /* ---- 2. the contact address ------------------------------------
+     Every .js-contact link opens this address. It is already written
+     into the hrefs in index.html, so the page works with JS off;
+     change it here and the links follow. Leave it empty ("") and the
+     contact links stay hidden instead of opening a dead mailto.
+  ------------------------------------------------------------------ */
+  var CONTACT_EMAIL = 'ammarmahmoud0101@gmail.com';
 
   var root = document.documentElement;
-  var KEY_THEME = 'qirtas:theme';
-  var KEY_LANG = 'qirtas:lang';
+  var KEY_THEME = 'rafiq:theme';
+  var KEY_LANG = 'rafiq:lang';
   var shotBoxes = [];   // filled in by the screens module below
 
   function store(key, value) {
@@ -31,6 +40,15 @@
   if (APK_URL) {
     var links = document.querySelectorAll('.js-apk');
     for (var i = 0; i < links.length; i++) links[i].setAttribute('href', APK_URL);
+  }
+
+  /* ---- contact links ---- */
+  if (CONTACT_EMAIL) {
+    var cLinks = document.querySelectorAll('.js-contact');
+    for (var c = 0; c < cLinks.length; c++) {
+      cLinks[c].setAttribute('href', 'mailto:' + CONTACT_EMAIL);
+      cLinks[c].removeAttribute('hidden');
+    }
   }
 
   /* ---- theme: auto -> light -> dark -> auto ---- */
@@ -76,12 +94,12 @@
 
   /* ---- language: ar (default) / en ---- */
   var TITLES = {
-    ar: 'قرطاس — مكتبتك وسجلّ قراءتك في مكان واحد',
-    en: 'Qirtas — Your library and your reading log, in one place'
+    ar: 'رفيق — مكتبتك وسجلّ قراءتك في مكان واحد',
+    en: 'Rafiq — Your library and your reading log, in one place'
   };
   var DESCS = {
-    ar: 'قرطاس تطبيق أندرويد لمتابعة القراءة: يسجّل صفحاتك اليومية، ويعرض تقدّمك في كل كتاب، ويحافظ على سلسلة أيامك. بلا حساب، ويعمل دون إنترنت، وبياناتك على جهازك.',
-    en: 'Qirtas is an Android reading tracker: log your daily pages, see your progress in every book, and keep your streak alive. No account, works offline, your data stays on your device.'
+    ar: 'رفيق تطبيق أندرويد لمتابعة القراءة: يسجّل صفحاتك اليومية، ويعرض تقدّمك في كل كتاب، ويحافظ على سلسلة أيامك. بلا حساب، ويعمل دون إنترنت، وبياناتك على جهازك.',
+    en: 'Rafiq is an Android reading tracker: log your daily pages, see your progress in every book, and keep your streak alive. No account, works offline, your data stays on your device.'
   };
 
   function detectLang() {
@@ -250,4 +268,55 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+  /* ---- motion: a few pixels of float on the screen cards, plus a tilt
+     under the cursor. Both are off under prefers-reduced-motion. ---- */
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mqHover = window.matchMedia('(hover: hover)');
+
+  (function screenFloat() {
+    var cards = [].slice.call(document.querySelectorAll('.shot'));
+    if (!cards.length || mqReduce.matches) return;
+    var queued = false;
+    function paint() {
+      queued = false;
+      var vh = window.innerHeight;
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (r.bottom < -160 || r.top > vh + 160) continue;
+        var d = (r.top + r.height / 2) - vh / 2;
+        var v = Math.max(-8, Math.min(8, d * -0.028));
+        cards[i].style.setProperty('--par', v.toFixed(1) + 'px');
+      }
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    paint();
+  })();
+
+  (function screenTilt() {
+    if (!mqHover.matches || mqReduce.matches) return;
+    var boxes = document.querySelectorAll('.shot-img');
+    for (var i = 0; i < boxes.length; i++) {
+      (function (box) {
+        box.addEventListener('pointermove', function (ev) {
+          var r = box.getBoundingClientRect();
+          var dx = (ev.clientX - r.left) / r.width - 0.5;
+          var dy = (ev.clientY - r.top) / r.height - 0.5;
+          box.style.setProperty('--ry', (dx * 4).toFixed(2) + 'deg');
+          box.style.setProperty('--rx', (-dy * 3).toFixed(2) + 'deg');
+        });
+        box.addEventListener('pointerleave', function () {
+          box.style.setProperty('--ry', '0deg');
+          box.style.setProperty('--rx', '0deg');
+        });
+      })(boxes[i]);
+    }
+  })();
+
+
 })();

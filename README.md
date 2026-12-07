@@ -1,6 +1,6 @@
-# قرطاس — landing page
+# رفيق — landing page
 
-Static site for the Qirtas Android app. No framework, no build step, no dependencies.
+Static site for the Rafiq Android app. No framework, no build step, no dependencies.
 Open `index.html` and it runs.
 
 ## Files
@@ -16,7 +16,8 @@ assets/img/           screenshots, favicon, share image
 
 1. Put these files at the root of the repo (index.html at the top level).
 2. Settings → Pages → Source: `Deploy from a branch` → branch `main`, folder `/ (root)`.
-3. The page appears at `https://<owner>.github.io/<repo>/`.
+3. The page appears at `https://<owner>.github.io/<repo>/` — live at
+   `https://ittsmaro.github.io/rafiq-site/`.
 
 Note: GitHub Pages from a **private** repository needs a paid GitHub plan. On a free
 account the repo has to be public for Pages to serve.
@@ -26,18 +27,25 @@ account the repo has to be public for Pages to serve.
 Every download button carries `class="js-apk"` and this placeholder href:
 
 ```
-https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk
+https://github.com/ittsmaro/rafiq-site/releases/latest/download/rafiq.apk
 ```
 
 Change it in **one** place: set `APK_URL` at the top of `assets/js/main.js` and every
 button follows. (Or edit the three `href`s in index.html — they are identical.)
 
 Use `releases/latest/download/` and always attach the release asset under the same
-file name (`qirtas.apk`). Then the link keeps working for every future version, which
+file name (`rafiq.apk`). Then the link keeps working for every future version, which
 is what the page promises: "download the new version from the same link".
 
-If instead you pin a version (`.../releases/download/v1.15/qirtas-v1.15.apk`), you have
+If instead you pin a version (`.../releases/download/v1.16/rafiq-v1.16.apk`), you have
 to edit the page on every release.
+
+## The contact button
+
+The contact buttons carry `class="js-contact"` and ship hidden. Set `CONTACT_EMAIL` at the
+top of `assets/js/main.js` (for example `'hello@rafiq.app'`) and both of them appear — one
+in the closing section, one in the footer — each opening `mailto:` with that address.
+While it is empty they are not rendered at all, so the page never shows a dead contact link.
 
 ## Screenshots
 
