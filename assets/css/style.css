@@ -282,8 +282,8 @@ html[dir="rtl"] .brand-mark { transform: scaleX(-1); }
 }
 /* the footer contact link is an inline text link (~24px tall); same trick so
    the target is 44px tall without moving the underline or the layout. */
-.foot-contact .contact-link { position: relative; }
-.foot-contact .contact-link::after {
+.foot-contact .contact-link, .foot-privacy .contact-link, .band-note .band-link { position: relative; }
+.foot-contact .contact-link::after, .foot-privacy .contact-link::after, .band-note .band-link::after {
   content: "";
   position: absolute;
   left: 50%; top: 50%;
@@ -549,6 +549,15 @@ html[lang="ar"] .kicker { letter-spacing: .02em; }
 .kicker-inv { color: color-mix(in srgb, var(--band-fg) 78%, transparent); }
 .kicker-inv::before { opacity: .45; }
 .band-text h2 { margin-top: .2rem; }
+.band-note { margin-top: 1.05rem; }
+.band-link {
+  color: var(--band-fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--band-fg) 45%, transparent);
+}
+.band-link:hover { text-decoration-color: var(--band-fg); }
 .band-lede { margin-top: .9rem; color: color-mix(in srgb, var(--band-fg) 84%, transparent); max-width: 48ch; text-wrap: pretty; }
 
 .band-list { display: grid; gap: .85rem; }
@@ -879,6 +888,22 @@ body.lang-swapping { opacity: .55; }
 .contact-link:hover { border-bottom-color: var(--accent); }
 [data-theme="dark"] .contact-link { color: var(--accent); }
 .foot-contact { flex-basis: 100%; }
+
+
+/* ---------- privacy policy page ---------- */
+.policy-head h1 { font-size: clamp(1.9rem, 4.2vw, 2.85rem); margin: .5rem 0 .55rem; }
+.policy-meta { color: var(--ink-2); font-size: .95rem; }
+.policy { margin-top: 2rem; }
+.policy > [data-lang] { display: none; }
+html[lang="ar"] .policy > [data-lang="ar"] { display: block; }
+html[lang="en"] .policy > [data-lang="en"] { display: block; }
+.policy h2 { font-size: 1.22rem; margin: 2rem 0 .5rem; }
+.policy p { color: var(--ink-2); line-height: 1.9; }
+.policy p + p { margin-top: .7rem; }
+.policy ul { margin: .55rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+.policy li { color: var(--ink-2); line-height: 1.85; margin-bottom: .4rem; }
+.policy a { color: var(--primary); font-weight: 600; }
+[data-theme="dark"] .policy a { color: var(--accent); }
 
 /* print / no-js safety */
 @media print {
