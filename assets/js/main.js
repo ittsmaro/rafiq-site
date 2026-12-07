@@ -13,7 +13,7 @@
      Expected shape:
      https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk
   ------------------------------------------------------------------ */
-  var APK_URL = '';
+  var APK_URL = 'https://github.com/ittsmaro/qirtas-site/releases/latest/download/qirtas.apk';
 
   var root = document.documentElement;
   var KEY_THEME = 'qirtas:theme';
