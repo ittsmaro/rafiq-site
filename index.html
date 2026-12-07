@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قرطاس — مكتبتك وسجلّ قراءتك في مكان واحد</title>
+<meta name="description" content="قرطاس تطبيق أندرويد لمتابعة القراءة: يسجّل صفحاتك اليومية، ويعرض تقدّمك في كل كتاب، ويحافظ على سلسلة أيامك. بلا حساب، ويعمل دون إنترنت، وبياناتك على جهازك.">
+<meta name="theme-color" content="#F8FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161D1A" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قرطاس — مكتبتك وسجلّ قراءتك في مكان واحد">
+<meta property="og:description" content="تطبيق أندرويد لمتابعة القراءة. يسجّل صفحاتك، ويعرض تقدّمك في كل كتاب، ويحافظ على سلسلة أيامك.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-lang="ar">تجاوز إلى المحتوى</span><span data-lang="en">Skip to content</span></a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Qirtas">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M7.6 5.2h10.6L24.4 11.5v15.3a1.4 1.4 0 0 1-1.4 1.4H7.6a1.4 1.4 0 0 1-1.4-1.4V6.6a1.4 1.4 0 0 1 1.4-1.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M18 5.6v6.2h6.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M11.6 17.4h8.2M11.6 21.2h5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name"><span data-lang="ar">قرطاس</span><span data-lang="en">Qirtas</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Qirtas">
+      <a href="#features"><span data-lang="ar">المزايا</span><span data-lang="en">Features</span></a>
+      <a href="#screens"><span data-lang="ar">الشاشات</span><span data-lang="en">Screens</span></a>
+      <a href="#privacy"><span data-lang="ar">الخصوصية</span><span data-lang="en">Privacy</span></a>
+      <a href="#install"><span data-lang="ar">التثبيت</span><span data-lang="en">Install</span></a>
+      <a href="#faq"><span data-lang="ar">الأسئلة</span><span data-lang="en">FAQ</span></a>
+    </nav>
+
+    <div class="head-tools">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" data-theme-state="auto">
+        <svg class="ico ico-auto" viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8v16.4" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg>
+        <svg class="ico ico-light" viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="ico ico-dark" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="lang-btn" id="langBtn" type="button">
+        <span data-lang="ar">EN</span><span data-lang="en">عربي</span>
+      </button>
+      <a class="btn btn-primary btn-sm js-apk" href="https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 3.6v11.2M7.6 10.6 12 15l4.4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 17.4v1.6a1.4 1.4 0 0 0 1.4 1.4h12a1.4 1.4 0 0 0 1.4-1.4v-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span data-lang="ar">تحميل</span><span data-lang="en">Download</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow" data-reveal><span class="dot"></span><span data-lang="ar">تطبيق أندرويد لمتابعة القراءة</span><span data-lang="en">An Android reading tracker</span></p>
+      <h1 class="hero-title" data-reveal style="--i:1"><span data-lang="ar">قرطاس</span><span data-lang="en">Qirtas</span></h1>
+      <p class="hero-tag" data-reveal style="--i:2"><span data-lang="ar">مكتبتك وسجلّ قراءتك في مكان واحد.</span><span data-lang="en">Your library and your reading log, in one place.</span></p>
+      <p class="hero-lede" data-reveal style="--i:3">
+        <span data-lang="ar">يسجّل صفحاتك، ويعرفك أين أنت في كل كتاب، ويحافظ على سلسلة أيامك. هادئ، بلا حساب، ويعمل دون إنترنت.</span>
+        <span data-lang="en">Log the pages you read, know exactly where you are in every book, and keep your streak alive. Quiet, account-free and fully offline.</span>
+      </p>
+      <div class="hero-cta" data-reveal style="--i:4">
+        <a class="btn btn-primary js-apk" href="https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 3.6v11.2M7.6 10.6 12 15l4.4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 17.4v1.6a1.4 1.4 0 0 0 1.4 1.4h12a1.4 1.4 0 0 0 1.4-1.4v-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-lang="ar">حمّل التطبيق</span><span data-lang="en">Download the app</span>
+        </a>
+        <a class="btn btn-ghost" href="#screens"><span data-lang="ar">شاهد الشاشات</span><span data-lang="en">See the screens</span></a>
+      </div>
+      <ul class="hero-meta" data-reveal style="--i:5">
+        <li><span data-lang="ar">أندرويد ٨ وأعلى</span><span data-lang="en">Android 8 and up</span></li>
+        <li><span data-lang="ar">بدون حساب</span><span data-lang="en">No account</span></li>
+        <li><span data-lang="ar">يعمل دون إنترنت</span><span data-lang="en">Works offline</span></li>
+        <li><span data-lang="ar">٤ لغات</span><span data-lang="en">4 languages</span></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker" data-reveal><span data-lang="ar">المزايا</span><span data-lang="en">Features</span></p>
+        <h2 data-reveal style="--i:1"><span data-lang="ar">كل ما تحتاجه لتقرأ بانتظام</span><span data-lang="en">Everything you need to read regularly</span></h2>
+        <p class="sec-lede" data-reveal style="--i:2"><span data-lang="ar">لا شيء زائد. خمس شاشات، كل واحدة تعمل شيئاً واحداً وتعمله جيداً.</span><span data-lang="en">Nothing extra. Five screens, each doing one thing well.</span></p>
+      </header>
+
+      <div class="grid grid-4">
+        <article class="card" data-reveal>
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.4 3.8h7.2l4.2 4.2v12.2H6.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 12.4l2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3><span data-lang="ar">تسجيل الصفحات</span><span data-lang="en">Page logging</span></h3>
+          <p><span data-lang="ar">سجّل ما قرأته اليوم بضغطة، أو عدّل صفحة يوم فات. الحساب يتحدّث في كل مكان: الكتاب، والهدف، والسلسلة.</span><span data-lang="en">Log today's pages in one tap, or fix a page from an earlier day. Every number updates together: the book, the goal, the streak.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:1">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12.8" r="7.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.8v4.2l2.8 1.8M9.4 2.8h5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <h3><span data-lang="ar">مؤقّت القراءة</span><span data-lang="en">Reading timer</span></h3>
+          <p><span data-lang="ar">شغّل المؤقّت واتركه يحسب الوقت والصفحات، ثم سجّل الجلسة كما هي.</span><span data-lang="en">Start the timer and let it count time and pages, then save the session as it is.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:2">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.4c3.2 3 5.2 5.9 5.2 9a5.2 5.2 0 1 1-10.4 0c0-3.1 2-6 5.2-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 18.6c-1.6 0-2.8-1.1-2.8-2.6 0-1.4.9-2.6 2.8-4.2 1.9 1.6 2.8 2.8 2.8 4.2 0 1.5-1.2 2.6-2.8 2.6Z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <h3><span data-lang="ar">السلسلة والأهداف</span><span data-lang="en">Streak and goals</span></h3>
+          <p><span data-lang="ar">سلسلة أيام متتالية، وهدف شهري وسنوي، وحلقة تقدّم تقول لك أين أنت اليوم بالضبط.</span><span data-lang="en">A day streak, monthly and yearly goals, and a progress ring that tells you exactly where you stand today.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:3">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.6 5.4h6.2v13.2H4.6zM13.2 5.4h6.2v13.2h-6.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 8.6h2.2M15.2 8.6h2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <h3><span data-lang="ar">مكتبة منظّمة</span><span data-lang="en">An organised library</span></h3>
+          <p><span data-lang="ar">أغلفة ومؤلفون وحالات وتقييمات ووسوم، مع بحث وفرز. والكتاب الواحد قد يكون عدة مجلدات ويُحسب كتاباً واحداً.</span><span data-lang="en">Covers, authors, status, ratings and tags, with search and sorting. A book can span several volumes and still count as one.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:4">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9.4 6.4C6.9 7.4 5.6 9.6 5.6 12.6v5h4.8v-5H8.2c0-1.9.5-3.1 1.9-3.8zM18 6.4c-2.5 1-3.8 3.2-3.8 6.2v5h4.8v-5h-2.2c0-1.9.5-3.1 1.9-3.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <h3><span data-lang="ar">اقتباساتك</span><span data-lang="en">Quotes</span></h3>
+          <p><span data-lang="ar">احفظ الاقتباس الذي أعجبك في مكانه، وشاركه صورةً أو نصاً.</span><span data-lang="en">Keep the lines you liked where they belong, and share them as an image or text.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:5">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.6 19.4V10M10.4 19.4V5.6M16.2 19.4v-6.6M21 19.4V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <h3><span data-lang="ar">إحصاءات حقيقية</span><span data-lang="en">Real statistics</span></h3>
+          <p><span data-lang="ar">أفضل وقت تقرأ فيه، ومعدّل صفحاتك في اليوم، والكتب التي أنهيتها، وملخّص شهري وحصاد سنوي.</span><span data-lang="en">Your best reading hour, your pages per day, the books you finished, plus a monthly summary and a yearly harvest.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:6">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6.4" y="3.4" width="11.2" height="17.2" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M9.4 7.6h5.2M9.4 11h5.2M9.4 14.4h2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3><span data-lang="ar">ودجت الشاشة الرئيسية</span><span data-lang="en">Home screen widget</span></h3>
+          <p><span data-lang="ar">تقدّم كتابك وصفحات اليوم على شاشتك، من غير ما تفتح التطبيق.</span><span data-lang="en">Your book's progress and today's pages right on your home screen, without opening the app.</span></p>
+        </article>
+
+        <article class="card" data-reveal style="--i:7">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6v9.2M8.6 9.6 12 13l3.4-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 14.4v4.2a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <h3><span data-lang="ar">النسخة الاحتياطية</span><span data-lang="en">Backup</span></h3>
+          <p><span data-lang="ar">ملف واحد يحمل كل شيء: صدّره، واحتفظ به، واستعده على جهاز جديد.</span><span data-lang="en">One file holds everything: export it, keep it, restore it on a new phone.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="screens">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker" data-reveal><span data-lang="ar">الشاشات</span><span data-lang="en">Screens</span></p>
+        <h2 data-reveal style="--i:1"><span data-lang="ar">خمس شاشات، ولا شيء يشتّت</span><span data-lang="en">Five screens, nothing in the way</span></h2>
+        <p class="sec-lede" data-reveal style="--i:2"><span data-lang="ar">وهي تتبع وضع الصفحة: بدّل الوضع الليلي وشوفها تتبدّل معاك.</span><span data-lang="en">They follow the page theme too: switch to dark and watch them change with it.</span></p>
+      </header>
+
+      <div class="shots">
+        <figure class="shot" data-reveal style="--i:0">
+          <div class="shot-img" data-tab="today">
+            <span class="shot-ph" aria-hidden="true"><span data-lang="ar">اليوم</span><span data-lang="en">Today</span></span>
+            <img class="is-front" data-key="today-light-ar" src="assets/img/shots/today-light-ar.webp" alt="شاشة اليوم" width="540" height="1170" decoding="async">
+            <img alt="" width="540" height="1170" decoding="async">
+          </div>
+          <figcaption><span data-lang="ar">اليوم</span><span data-lang="en">Today</span></figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal style="--i:1">
+          <div class="shot-img" data-tab="library">
+            <span class="shot-ph" aria-hidden="true"><span data-lang="ar">المكتبة</span><span data-lang="en">Library</span></span>
+            <img class="is-front" data-key="library-light-ar" src="assets/img/shots/library-light-ar.webp" alt="شاشة المكتبة" width="540" height="1170" decoding="async">
+            <img alt="" width="540" height="1170" decoding="async">
+          </div>
+          <figcaption><span data-lang="ar">المكتبة</span><span data-lang="en">Library</span></figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal style="--i:2">
+          <div class="shot-img" data-tab="quotes">
+            <span class="shot-ph" aria-hidden="true"><span data-lang="ar">الاقتباسات</span><span data-lang="en">Quotes</span></span>
+            <img class="is-front" data-key="quotes-light-ar" src="assets/img/shots/quotes-light-ar.webp" alt="شاشة الاقتباسات" width="540" height="1170" decoding="async">
+            <img alt="" width="540" height="1170" decoding="async">
+          </div>
+          <figcaption><span data-lang="ar">الاقتباسات</span><span data-lang="en">Quotes</span></figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal style="--i:3">
+          <div class="shot-img" data-tab="insights">
+            <span class="shot-ph" aria-hidden="true"><span data-lang="ar">الإحصاءات</span><span data-lang="en">Insights</span></span>
+            <img class="is-front" data-key="insights-light-ar" src="assets/img/shots/insights-light-ar.webp" alt="شاشة الإحصاءات" width="540" height="1170" decoding="async">
+            <img alt="" width="540" height="1170" decoding="async">
+          </div>
+          <figcaption><span data-lang="ar">الإحصاءات</span><span data-lang="en">Insights</span></figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal style="--i:4">
+          <div class="shot-img" data-tab="settings">
+            <span class="shot-ph" aria-hidden="true"><span data-lang="ar">الإعدادات</span><span data-lang="en">Settings</span></span>
+            <img class="is-front" data-key="settings-light-ar" src="assets/img/shots/settings-light-ar.webp" alt="شاشة الإعدادات" width="540" height="1170" decoding="async">
+            <img alt="" width="540" height="1170" decoding="async">
+          </div>
+          <figcaption><span data-lang="ar">الإعدادات</span><span data-lang="en">Settings</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="band" data-reveal>
+        <div class="band-in">
+          <div class="band-text">
+            <p class="kicker kicker-inv"><span data-lang="ar">الخصوصية</span><span data-lang="en">Privacy</span></p>
+            <h2><span data-lang="ar">كل شيء يبقى على جهازك</span><span data-lang="en">Everything stays on your device</span></h2>
+            <p class="band-lede"><span data-lang="ar">قرطاس لا يطلب حساباً ولا يرفع شيئاً. مكتبتك وصفحاتك واقتباساتك محفوظة على جهازك، والنسخة الاحتياطية ملف تملكه وتضعه حيث تريد.</span><span data-lang="en">Qirtas asks for no account and uploads nothing. Your library, your pages and your quotes live on your phone, and the backup is a file you own and keep wherever you like.</span></p>
+          </div>
+          <ul class="band-list">
+            <li>
+              <span class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.6" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 19.6c.9-3.2 3.4-4.8 6.6-4.8s5.7 1.6 6.6 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><span data-lang="ar">بلا حساب ولا تسجيل</span><span data-lang="en">No account, no sign-up</span></span>
+            </li>
+            <li>
+              <span class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.8 8.6a12.4 12.4 0 0 1 14.4 0M7.6 12.2a8.2 8.2 0 0 1 8.8 0M10.4 15.8a4 4 0 0 1 3.2 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg></span>
+              <span><span data-lang="ar">يعمل دون إنترنت بالكامل</span><span data-lang="en">Works fully offline</span></span>
+            </li>
+            <li>
+              <span class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6v9.2M8.6 9.6 12 13l3.4-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 14.4v4.2a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><span data-lang="ar">النسخة الاحتياطية ملف تصدّره أنت</span><span data-lang="en">The backup is a file you export</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="appearance">
+    <div class="wrap split">
+      <div class="split-text">
+        <p class="kicker" data-reveal><span data-lang="ar">المظهر واللغة</span><span data-lang="en">Look and language</span></p>
+        <h2 data-reveal style="--i:1"><span data-lang="ar">على ذوقك، وبالعربية أولاً</span><span data-lang="en">Your taste, Arabic first</span></h2>
+        <p data-reveal style="--i:2"><span data-lang="ar">يتبع الوضع الليلي إعداد جهازك تلقائياً، وفي زرار يقلبه يدوياً. أربعة ألوان جاهزة وميكسر للون المخصص. والواجهة بأربع لغات، تنقلب من اليمين إلى اليسار مع العربية.</span><span data-lang="en">Dark mode follows your device automatically, and a button switches it by hand. Four ready colours plus a custom mixer. The interface comes in four languages and flips right-to-left with Arabic.</span></p>
+        <ul class="chips" data-reveal style="--i:3">
+          <li><span data-lang="ar">عربي</span><span data-lang="en">Arabic</span></li>
+          <li>English</li>
+          <li>Français</li>
+          <li>Español</li>
+        </ul>
+      </div>
+
+      <div class="split-art" data-reveal style="--i:2">
+        <div class="demo">
+          <div class="demo-row">
+            <span class="demo-label"><span data-lang="ar">المظهر</span><span data-lang="en">Theme</span></span>
+            <span class="demo-toggle" aria-hidden="true"><span class="demo-knob"></span></span>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label"><span data-lang="ar">اللون</span><span data-lang="en">Colour</span></span>
+            <span class="dots" aria-hidden="true"><i style="--c:#1B6B5A"></i><i style="--c:#1F5C8B"></i><i style="--c:#5B4BA8"></i><i style="--c:#A83E63"></i><i class="dots-custom"></i></span>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label"><span data-lang="ar">اللغة</span><span data-lang="en">Language</span></span>
+            <span class="demo-val"><span data-lang="ar">العربية · RTL</span><span data-lang="en">English · LTR</span></span>
+          </div>
+          <div class="demo-row demo-row-last">
+            <span class="demo-label"><span data-lang="ar">الهدف اليومي</span><span data-lang="en">Daily goal</span></span>
+            <span class="demo-val"><span data-lang="ar">٢٠ صفحة</span><span data-lang="en">20 pages</span></span>
+          </div>
+          <div class="demo-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="install">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker" data-reveal><span data-lang="ar">التثبيت</span><span data-lang="en">Install</span></p>
+        <h2 data-reveal style="--i:1"><span data-lang="ar">ثلاث خطوات، دقيقة واحدة</span><span data-lang="en">Three steps, one minute</span></h2>
+        <p class="sec-lede" data-reveal style="--i:2"><span data-lang="ar">قرطاس يُوزّع كملف APK مباشر، لا من متجر.</span><span data-lang="en">Qirtas is distributed as a direct APK file, not through a store.</span></p>
+      </header>
+      <ol class="steps">
+        <li data-reveal>
+          <span class="step-n" aria-hidden="true">١</span>
+          <h3><span data-lang="ar">نزّل الملف</span><span data-lang="en">Download the file</span></h3>
+          <p><span data-lang="ar">اضغط زرار التحميل، وسيُحفظ ملف APK على جهازك.</span><span data-lang="en">Tap download and an APK file lands on your phone.</span></p>
+        </li>
+        <li data-reveal style="--i:1">
+          <span class="step-n" aria-hidden="true">٢</span>
+          <h3><span data-lang="ar">اسمح بالتثبيت</span><span data-lang="en">Allow the install</span></h3>
+          <p><span data-lang="ar">لو سألك الجهاز، اسمح بالتثبيت من هذا المصدر. هذا لأن التطبيق يأتي كملف مباشر.</span><span data-lang="en">If your phone asks, allow installing from this source. That's because the app arrives as a direct file.</span></p>
+        </li>
+        <li data-reveal style="--i:2">
+          <span class="step-n" aria-hidden="true">٣</span>
+          <h3><span data-lang="ar">افتح وابدأ</span><span data-lang="en">Open and start</span></h3>
+          <p><span data-lang="ar">أضف أول كتاب، وسجّل صفحات اليوم.</span><span data-lang="en">Add your first book and log today's pages.</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <header class="sec-head">
+        <p class="kicker" data-reveal><span data-lang="ar">الأسئلة الشائعة</span><span data-lang="en">Questions</span></p>
+        <h2 data-reveal style="--i:1"><span data-lang="ar">أسئلة قصيرة، وأجوبة قصيرة</span><span data-lang="en">Short questions, short answers</span></h2>
+      </header>
+      <div class="faq">
+        <details data-reveal>
+          <summary><span data-lang="ar">هل يعمل دون إنترنت؟</span><span data-lang="en">Does it work offline?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p><span data-lang="ar">نعم بالكامل. لا يحتاج اتصالاً للتسجيل ولا للقراءة ولا للإحصاءات.</span><span data-lang="en">Fully. No connection is needed for logging, reading or statistics.</span></p>
+        </details>
+        <details data-reveal style="--i:1">
+          <summary><span data-lang="ar">أين تُحفظ بياناتي؟</span><span data-lang="en">Where is my data stored?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p><span data-lang="ar">على جهازك وحده. ولاستعادة أي شيء، صدّر نسخة احتياطية من الإعدادات واحتفظ بالملف.</span><span data-lang="en">On your device only. To keep a copy, export a backup from Settings and hold on to the file.</span></p>
+        </details>
+        <details data-reveal style="--i:2">
+          <summary><span data-lang="ar">كيف أُحدّث التطبيق؟</span><span data-lang="en">How do I update?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p><span data-lang="ar">نزّل النسخة الجديدة من نفس الرابط وثبّتها فوق القديمة؛ بياناتك تبقى في مكانها. ولو رفض جهازك التحديث، صدّر نسخة احتياطية أولاً ثم أعد التثبيت.</span><span data-lang="en">Download the new version from the same link and install it over the old one; your data stays. If your phone refuses the update, export a backup first, then reinstall.</span></p>
+        </details>
+        <details data-reveal style="--i:3">
+          <summary><span data-lang="ar">هل يوجد إصدار للآيفون؟</span><span data-lang="en">Is there an iPhone version?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p><span data-lang="ar">لا. قرطاس لأندرويد حالياً.</span><span data-lang="en">No. Qirtas is Android for now.</span></p>
+        </details>
+        <details data-reveal style="--i:4">
+          <summary><span data-lang="ar">ما لغات الواجهة؟</span><span data-lang="en">What languages does it support?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p><span data-lang="ar">العربية والإنجليزية والفرنسية والإسبانية، مع اتجاه صحيح للعربية.</span><span data-lang="en">Arabic, English, French and Spanish, with correct right-to-left layout for Arabic.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="endcap" data-reveal>
+        <h2><span data-lang="ar">جرّبه الليلة</span><span data-lang="en">Try it tonight</span></h2>
+        <p><span data-lang="ar">نزّل الملف، وأضف الكتاب الذي تقرأه الآن.</span><span data-lang="en">Download the file and add the book you're reading now.</span></p>
+        <a class="btn btn-primary btn-lg js-apk" href="https://github.com/OWNER/REPO/releases/latest/download/qirtas.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 3.6v11.2M7.6 10.6 12 15l4.4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 17.4v1.6a1.4 1.4 0 0 0 1.4 1.4h12a1.4 1.4 0 0 0 1.4-1.4v-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-lang="ar">تحميل قرطاس</span><span data-lang="en">Download Qirtas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M7.6 5.2h10.6L24.4 11.5v15.3a1.4 1.4 0 0 1-1.4 1.4H7.6a1.4 1.4 0 0 1-1.4-1.4V6.6a1.4 1.4 0 0 1 1.4-1.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M18 5.6v6.2h6.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M11.6 17.4h8.2M11.6 21.2h5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span><span data-lang="ar">قرطاس</span><span data-lang="en">Qirtas</span></span>
+    </div>
+    <p class="foot-note">
+      <span data-lang="ar">الإصدار ١.١٤ · أندرويد · تحديث ديسمبر ٢٠٢٦</span>
+      <span data-lang="en">Version 1.14 · Android · updated December 2026</span>
+    </p>
+    <p class="foot-note">
+      <span data-lang="ar">بياناتك على جهازك، والنسخة الاحتياطية ملف تملكه.</span>
+      <span data-lang="en">Your data stays on your device, and the backup is a file you own.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

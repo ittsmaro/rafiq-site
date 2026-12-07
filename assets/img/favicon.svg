@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Qirtas">
+  <rect width="32" height="32" rx="8" fill="#396A52"/>
+  <g fill="none" stroke="#F2F8F5" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9.4 7.4h7.5l5.7 5.7v11.5H9.4z"/>
+    <path d="M16.6 7.7v5.7h5.7"/>
+    <path d="M12.7 17.7h6.6M12.7 21.1h4.1"/>
+  </g>
+</svg>
