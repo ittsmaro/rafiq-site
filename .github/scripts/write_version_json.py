@@ -19,6 +19,14 @@ def die(message):
     sys.exit(1)
 
 
+def emit_output(name, value):
+    """Hand a value back to the workflow when running inside Actions."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("%s=%s\n" % (name, value))
+
+
 def main():
     if len(sys.argv) != 5:
         die("usage: write_version_json.py <parsed.json> <version.json> <apk-url> <force>")
@@ -61,6 +69,7 @@ def main():
             "release versionCode %d is older than version.json's %d; leaving the file "
             "alone (re-run with force=true to override)" % (code, current_code)
         )
+        emit_output("applied", "false")
         return
 
     data = {"versionCode": code, "versionName": name, "apk": apk_url}
@@ -75,11 +84,13 @@ def main():
             "version.json already says versionCode=%d versionName=%s; leaving the file untouched"
             % (code, name)
         )
+        emit_output("applied", "true")
         return
 
     with open(target, "w", encoding="utf-8") as fh:
         fh.write(text + ("\n" if existing.endswith("\n") else ""))
     print("version.json -> " + text)
+    emit_output("applied", "true")
 
 
 main()
