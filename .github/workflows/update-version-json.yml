@@ -3,7 +3,7 @@ name: Update version.json from release
 # Keeps version.json in step with the APK that /releases/latest serves.
 # Every published release is unpacked, its versionCode/versionName are read from
 # AndroidManifest.xml, and version.json is rewritten and committed. If the APK
-# cannot be read, the job fails instead of writing a wrong file.
+# cannot be read the job fails instead of writing a wrong file.
 
 on:
   release:
@@ -80,7 +80,7 @@ jobs:
           python3 .github/scripts/apk_version.py "$APK" > "$RUNNER_TEMP/apk-version.json"
           echo "parsed: $(cat "$RUNNER_TEMP/apk-version.json")"
 
-          # Cross-check with aapt2 when the runner image ships the Android SDK.
+          # Cross-check against aapt2 when the runner image ships the Android SDK.
           AAPT2=$(ls "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1 || true)
           if [ -z "$AAPT2" ]; then
             echo "::warning::aapt2 not found on this runner; relying on the bundled parser only"
@@ -94,43 +94,17 @@ jobs:
             echo "::warning::aapt2 could not read the version; relying on the bundled parser only"
             exit 0
           fi
-          python3 - "$RUNNER_TEMP/apk-version.json" "$AAPT_CODE" "$AAPT_NAME" <<'PY'
-          import json, sys
-          mine = json.load(open(sys.argv[1]))
-          aapt_code, aapt_name = int(sys.argv[2]), sys.argv[3]
-          if int(mine["versionCode"]) != aapt_code or str(mine["versionName"]) != aapt_name:
-              sys.exit("::error::parser and aapt2 disagree: %s vs versionCode=%d versionName=%s"
-                       % (json.dumps(mine), aapt_code, aapt_name))
-          print("parser and aapt2 agree")
-          PY
+          python3 .github/scripts/crosscheck.py "$RUNNER_TEMP/apk-version.json" "$AAPT_CODE" "$AAPT_NAME"
 
       - name: Write version.json
         env:
           FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
-          python3 - "$RUNNER_TEMP/apk-version.json" version.json "$APK_URL" "${FORCE:-false}" <<'PY'
-          import json, sys
-          src, target, apk_url, force = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4].lower() in ("true", "1")
-          new = json.load(open(src))
-          code, name = int(new["versionCode"]), str(new["versionName"])
-          if not name:
-              sys.exit("::error::versionName is empty")
-          try:
-              current = json.load(open(target))
-          except Exception:
-              current = {}
-          current_code = int(current.get("versionCode") or 0)
-          if code < current_code and not force:
-              print("release versionCode %d is older than the current %d in version.json; "
-                    "leaving it alone (re-run with force to override)" % (code, current_code))
-              raise SystemExit(0)
-          data = {"versionCode": code, "versionName": name, "apk": apk_url}
-          with open(target, "w", encoding="utf-8") as fh:
-              fh.write(json.dumps(data, ensure_ascii=False))
-          print("version.json ->", json.dumps(data, ensure_ascii=False))
-          PY
-          cat version.json; echo
+          python3 .github/scripts/write_version_json.py \
+            "$RUNNER_TEMP/apk-version.json" version.json "$APK_URL" "${FORCE:-false}"
+          cat version.json
+          echo
 
       - name: Commit and push if it changed
         id: commit
@@ -148,18 +122,22 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Request a Pages build
+      - name: Publish and wait for the live version.json
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
-          echo "Pages build requested"
-          for _ in $(seq 1 18); do
-            status=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.status')
-            echo "Pages build: $status"
-            [ "$status" = "built" ] && exit 0
+          set -uo pipefail
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null 2>&1 || true
+          want=$(python3 -c 'import json;d=json.load(open("version.json"));print(d["versionCode"], d["versionName"])')
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/version.json"
+          for _ in $(seq 1 24); do
+            got=$(curl -fsS "$url?cb=$RANDOM" 2>/dev/null | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["versionCode"], d["versionName"])' 2>/dev/null || true)
+            echo "live: ${got:-<no answer yet>} / want: $want"
+            if [ "$got" = "$want" ]; then
+              echo "live version.json is up to date"
+              exit 0
+            fi
             sleep 10
           done
-          echo "::warning::Pages build did not report 'built' within 3 minutes; check the Pages settings"
+          echo "::warning::live version.json did not catch up within 4 minutes; check Pages"
