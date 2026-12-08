@@ -31,11 +31,11 @@ EN_MONTHS = [
 # Matched on shape, never on the literal version, so every future release and
 # every page that carries the footer keeps working.
 AR_RE = re.compile(
-    r"الإصدار[ \t]+[٠-٩0-9]+\.[٠-٩0-9]+[ \t]*·[ \t]*أندرويد[ \t]*·[ \t]*تحديث"
+    r"الإصدار[ \t]+[٠-٩0-9]+(?:\.[٠-٩0-9]+)+[ \t]*·[ \t]*أندرويد[ \t]*·[ \t]*تحديث"
     r"[ \t]+[^<\s]+[ \t]+[٠-٩0-9]{4}"
 )
 EN_RE = re.compile(
-    r"Version[ \t]+[0-9]+\.[0-9]+[ \t]*·[ \t]*Android[ \t]*·[ \t]*updated"
+    r"Version[ \t]+[0-9]+(?:\.[0-9]+)+[ \t]*·[ \t]*Android[ \t]*·[ \t]*updated"
     r"[ \t]+[A-Za-z]+[ \t]+[0-9]{4}"
 )
 
